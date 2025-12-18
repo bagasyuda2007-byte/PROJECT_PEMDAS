@@ -1,0 +1,110 @@
+<AccountScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.96, 0.98, 1  # Light grey background
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    
+    BoxLayout:
+        orientation: "vertical"
+        padding: [30, 40, 30, 40]
+        spacing: 25
+        
+        # Header Section
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: 100
+            spacing: 10
+            
+            Label:
+                text: "Manage your account information"
+                font_size: 16
+                color: 0.5, 0.5, 0.5, 1
+                size_hint_y: None
+                height: 25
+                halign: "center"
+        
+        # User Info Card
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: None, None
+            size: 400, 200
+            pos_hint: {"center_x": 0.5}
+            padding: 25
+            spacing: 15
+            
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1  # White card background
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15,]
+                Color:
+                    rgba: 0.9, 0.9, 0.9, 1  # Border color
+                Line:
+                    rounded_rectangle: [self.x, self.y, self.width, self.height, 15]
+                    width: 1
+            
+            BoxLayout:
+                orientation: "vertical"
+                spacing: 8
+                
+                Label:
+                    text: "USERNAME"
+                    font_size: 14
+                    color: 0.4, 0.4, 0.4, 1
+                    size_hint_y: None
+                    height: 25
+                    bold: True
+                
+                BoxLayout:
+                    size_hint_y: None
+                    height: 60
+                    padding: [10, 5, 10, 5]
+                    
+                    canvas.before:
+                        Color:
+                            rgba: 0.97, 0.97, 0.97, 1  # Light grey background for input
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8,]
+                    
+                    TextInput:
+                        id: username_input
+                        text: root.username
+                        readonly: True
+                        font_size: 20
+                        background_color: 0, 0, 0, 0  # Transparent background
+                        foreground_color: 0.2, 0.2, 0.2, 1
+                        cursor_color: 0, 0, 0, 0  # Hide cursor for readonly
+                        multiline: False
+                        padding: [15, 10]
+                        hint_text_color: 0.7, 0.7, 0.7, 1
+            
+            # Info Section
+            BoxLayout:
+                orientation: "horizontal"
+                size_hint_y: None
+                height: 30
+                spacing: 20
+                
+                Label:
+                    text: "Read-only field"
+                    font_size: 12
+                    color: 0.6, 0.6, 0.6, 1
+                    size_hint_x: 0.7
+                
+                Label:
+                    text: "Verified"
+                    font_size: 12
+                    color: 0.2, 0.7, 0.3, 1
+                    bold: True
+                    size_hint_x: 0.3
+        
+        # Empty space to push content up
+        Widget:
+            size_hint_y: 1

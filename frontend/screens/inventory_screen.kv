@@ -1,0 +1,53 @@
+#:import rgb kivy.utils.get_color_from_hex
+
+<InventoryScreen>:
+    name: "inventory"
+    
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 15
+        
+        BoxLayout:
+            size_hint_y: None
+            height: 60
+            spacing: 10
+            
+            Label:
+                text: "DAFTAR BARANG"
+                font_size: 28
+                bold: True
+                color: rgb('#2c3e50')
+            
+            Button:
+                text: "TAMBAH BARANG"
+                size_hint_x: None
+                width: 180
+                size_hint_y: None
+                height: 40
+                background_color: rgb('#2ecc71')
+                color: rgb('#ffffff')
+                bold: True
+                on_release: root.go_to_form()
+
+            Button:
+                text: "DOWNLOAD PDF"
+                size_hint_x: None
+                width: 180
+                size_hint_y: None
+                height: 40
+                background_color: rgb('#e74c3c')
+                color: rgb('#ffffff')
+                bold: True
+                on_release: root.export_inventory_pdf()   # panggil fungsi Python
+        
+        ScrollView:
+            bar_width: 10
+            bar_color: rgb('#3498db')
+            
+            TableWidget:
+                id: table_barang
+                cols: 5
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 1

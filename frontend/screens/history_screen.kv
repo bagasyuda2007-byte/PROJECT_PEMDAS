@@ -1,0 +1,206 @@
+#:import rgb kivy.utils.get_color_from_hex
+
+<HistoryRow>:
+    cols: 6
+    size_hint_y: None
+    height: 40
+    spacing: 2
+
+    canvas.before:
+        Color:
+            rgba: (0.97, 0.97, 0.97, 1) if root.index % 2 == 0 else (0.92, 0.92, 0.92, 1)
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgba: 0.8, 0.8, 0.8, 1
+        Line:
+            width: 0.5
+            rectangle: self.x, self.y, self.width, self.height
+
+    Label:
+        text: root.tanggal
+        color: 0,0,0,1
+        size_hint_x: 0.18
+        halign: 'left'
+        valign: 'middle'
+        text_size: self.width - 10, None
+        padding: [10, 0]
+        font_size: '14sp'
+
+    Label:
+        text: root.nama
+        color: 0,0,0,1
+        size_hint_x: 0.26
+        halign: 'left'
+        valign: 'middle'
+        text_size: self.width - 10, None
+        padding: [10, 0]
+        font_size: '14sp'
+
+    Label:
+        text: root.jenis
+        color: 0,0,0,1
+        size_hint_x: 0.12
+        halign: 'center'
+        valign: 'middle'
+        font_size: '14sp'
+
+    Label:
+        text: str(root.jumlah)
+        color: 0,0,0,1
+        size_hint_x: 0.12
+        halign: 'center'
+        valign: 'middle'
+        font_size: '14sp'
+
+    Label:
+        text: root.catatan
+        color: 0,0,0,1
+        size_hint_x: 0.22
+        halign: 'left'
+        valign: 'middle'
+        text_size: self.width - 10, None
+        padding: [10, 0]
+        font_size: '14sp'
+
+    Button:
+        text: "Hapus"
+        size_hint_x: 0.10
+        background_color: 0.9, 0.2, 0.2, 1
+        color: 1, 1, 1, 1
+        on_release: app.get_main_sm().get_screen('history').delete_history(root.id_transaksi, root.jenis)
+
+<HistoryScreen>:
+    name: "history"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: [20, 10]
+        spacing: 10
+
+        # ======================= TITLE ==========================
+        Label:
+            text: "DAFTAR HISTORY"
+            font_size: "22sp"
+            bold: True
+            size_hint_y: None
+            height: 40
+            color: 0.1, 0.15, 0.2, 1
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.size
+
+        # ================= FILTER & EXPORT =================
+        BoxLayout:
+            size_hint_y: None
+            height: 50
+            spacing: 10
+
+            Label:
+                text: "FILTER:"
+                color: 0,0,0,1
+                size_hint_x: None
+                width: 80
+                halign: "left"
+                valign: "middle"
+
+            Spinner:
+                id: filter_jenis
+                text: "Semua"
+                values: ["Semua", "Masuk", "Keluar"]
+                size_hint_x: None
+                width: 150
+                on_text: root.load_history()
+
+            Spinner:
+                id: filter_waktu
+                text: "Semua"
+                values: ["Semua", "Hari Ini", "Minggu Ini", "Bulan Ini"]
+                size_hint_x: None
+                width: 150
+                on_text: root.load_history()
+
+            Button:
+                text: "Download PDF"
+                size_hint_x: None
+                width: 160
+                background_color: 0.2, 0.5, 0.8, 1
+                color: 1,1,1,1
+                on_release: root.export_pdf()
+
+        GridLayout:
+            cols: 6
+            size_hint_y: None
+            height: 45
+            spacing: 2
+
+            canvas.before:
+                Color:
+                    rgba: 0.17, 0.25, 0.33, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: "TANGGAL"
+                bold: True
+                color: 1,1,1,1
+                halign: 'left'
+                valign: 'middle'
+                padding: [10,0]
+                text_size: self.width - 20, None
+
+            Label:
+                text: "NAMA BARANG"
+                bold: True
+                color: 1,1,1,1
+                halign: 'left'
+                valign: 'middle'
+                padding: [10,0]
+                text_size: self.width - 20, None
+
+            Label:
+                text: "JENIS"
+                bold: True
+                color: 1,1,1,1
+                halign: 'center'
+                valign: 'middle'
+
+            Label:
+                text: "JUMLAH"
+                bold: True
+                color: 1,1,1,1
+                halign: 'center'
+                valign: 'middle'
+
+            Label:
+                text: "CATATAN"
+                bold: True
+                color: 1,1,1,1
+                halign: 'left'
+                valign: 'middle'
+                padding: [10,0]
+                text_size: self.width - 20, None
+
+            Label:
+                text: "AKSI"
+                bold: True
+                color: 1,1,1,1
+                halign: 'center'
+                valign: 'middle'
+
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+            scroll_type: ['bars', 'content']
+            bar_width: 8
+            bar_color: 0.2, 0.4, 0.6, 0.8
+            bar_inactive_color: 0.2, 0.4, 0.6, 0.4
+
+            GridLayout:
+                id: table_history
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 0

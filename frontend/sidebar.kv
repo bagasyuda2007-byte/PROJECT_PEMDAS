@@ -1,0 +1,95 @@
+<SidebarItem@Button>:
+    background_normal: ""
+    background_down: ""
+    background_color: 0, 0, 0, 0
+    color: 1, 1, 1, 1
+    font_size: dp(14)
+    size_hint_y: None
+    height: dp(48)
+    halign: "left"
+    valign: "middle"
+    padding: [dp(20), 0, 0, 0]
+
+    canvas.before:
+        Color:
+            rgba: (0.12, 0.56, 0.84, 1) if self.state == "down" else (0, 0, 0, 0)
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    text_size: self.size
+    shorten: True
+
+<Sidebar>:
+    orientation: "vertical"
+    size_hint_x: None
+    width: dp(220)
+
+    canvas.before:
+        Color:
+            rgba: 0.07, 0.11, 0.20, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    # LOGO
+    BoxLayout:
+        size_hint_y: None
+        height: dp(130)
+        padding: 0, dp(25), 0, dp(10)
+        orientation: "vertical"
+        Image:
+            source: "assets/logo.png"
+            size_hint: None, None
+            size: dp(70), dp(70)
+            pos_hint: {"center_x": 0.5}
+
+    # MENU UTAMA (HARUS diberi size_hint_y None!)
+    BoxLayout:
+        id: menu_area
+        orientation: "vertical"
+        spacing: dp(2)
+        size_hint_y: None
+        height: sb_dashboard.height + sb_inventory.height + sb_transaction.height + sb_history.height + dp(8)
+
+        SidebarItem:
+            id: sb_dashboard
+            text: "Dashboard"
+            on_release: root.on_menu_click("dashboard")
+
+        SidebarItem:
+            id: sb_inventory
+            text: "Inventory"
+            on_release: root.on_menu_click("inventory")
+
+        SidebarItem:
+            id: sb_transaction
+            text: "Transaction"
+            on_release: root.on_menu_click("transaction")
+
+        SidebarItem:
+            id: sb_history
+            text: "History"
+            on_release: root.on_menu_click("history")
+
+    # SPACER agar menekan menu bawah ke paling bawah
+    Widget:
+        size_hint_y: 1
+
+    # MENU PALING BAWAH
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(2)
+        size_hint_y: None
+        height: dp(100)
+
+        SidebarItem:
+            id: sb_account
+            text: "Account"
+            on_release:
+                app.main_layout.screen_manager.current = "account"
+
+        SidebarItem:
+            id: sb_logout
+            text: "Logout"
+            on_release: root.handle_logout()

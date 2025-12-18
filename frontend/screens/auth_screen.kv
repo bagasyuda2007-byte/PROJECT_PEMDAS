@@ -1,0 +1,140 @@
+#:import get_color_from_hex kivy.utils.get_color_from_hex
+#:import Window kivy.core.window.Window 
+#:import os os
+
+<AuthScreen>:
+    FloatLayout:
+
+        # Background solid
+        canvas.before:
+            Color:
+                rgba: get_color_from_hex('#0f172a')
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # Background Image
+        Image:
+            source: 'assets/bg.jpg'
+            allow_stretch: True
+            keep_ratio: False
+            size_hint: 1, 1
+            opacity: 0.2
+
+        # ================= CONTAINER UTAMA =================
+        AnchorLayout:
+            anchor_x: 'center'
+            anchor_y: 'center'
+
+            # ================= FORM CARD =================
+            BoxLayout:
+                orientation: 'vertical'
+                padding: 20
+                spacing: 10
+
+                size_hint_x: None
+                width: 400
+                size_hint_y: None
+                height: 450
+                pos_hint: {'center_x': 0.5}
+
+                canvas.before:
+                    Color:
+                        rgba: get_color_from_hex('#1e293b')
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12,]
+
+                # ===== LOGO =====
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: 100
+
+                    Image:
+                        source: 'assets/logo.png'
+                        size_hint: None, None
+                        size: 220, 90
+                        pos_hint: {'center_x': 0.5}
+
+                    Widget:
+                        size_hint_y: None
+                        height: 40
+
+                # ===== USERNAME =====
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 40
+                    spacing: 10
+
+                    Label:
+                        text: 'Username'
+                        size_hint_x: None
+                        width: 90
+                        font_size: 16
+                        color: get_color_from_hex('#94a3b8')
+
+                    TextInput:
+                        id: username
+                        multiline: False
+                        background_color: get_color_from_hex('#334155')
+                        foreground_color: get_color_from_hex('#f1f5f9')
+                        cursor_color: get_color_from_hex('#3b82f6')
+                        font_size: 16
+
+                # ===== PASSWORD =====
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 40
+                    spacing: 10
+
+                    Label:
+                        text: 'Password'
+                        size_hint_x: None
+                        width: 90
+                        font_size: 16
+                        color: get_color_from_hex('#94a3b8')
+
+                    TextInput:
+                        id: password
+                        password: True
+                        multiline: False
+                        background_color: get_color_from_hex('#334155')
+                        foreground_color: get_color_from_hex('#f1f5f9')
+                        cursor_color: get_color_from_hex('#3b82f6')
+                        font_size: 16
+
+                # ===== ERROR =====
+                Label:
+                    id: message
+                    text: ""
+                    color: get_color_from_hex('#ef4444')
+                    size_hint_y: None
+                    height: 30
+                    font_size: 14
+
+                # ===== SUBMIT =====
+                Button:
+                    id: submit
+                    text: "Masuk"
+                    size_hint_y: None
+                    height: 50
+                    background_color: get_color_from_hex('#3b82f6')
+                    color: get_color_from_hex('#ffffff')
+                    font_size: 16
+                    bold: True
+                    on_release: root.submit_action()
+
+                # ===== SWITCH MODE =====
+                Button:
+                    id: switch
+                    text: "Belum punya akun? Daftar"
+                    size_hint_y: None
+                    height: 40
+                    font_size: 14
+                    background_color: 0, 0, 0, 0
+                    color: get_color_from_hex('#94a3b8')
+                    on_release: root.switch_mode()

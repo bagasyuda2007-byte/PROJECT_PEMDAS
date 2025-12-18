@@ -1,0 +1,556 @@
+#:import get_color_from_hex kivy.utils.get_color_from_hex
+#:import Window kivy.core.window.Window
+#:import dp kivy.metrics.dp
+
+<DashboardScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 0
+        spacing: 0
+
+        # Clean Header
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(120)
+            padding: [dp(25), dp(20), dp(25), dp(15)]
+            canvas.before:
+                Color:
+                    rgba: get_color_from_hex('#1e3a8a')
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            
+            # Title and timestamp
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: dp(50)
+                
+                Label:
+                    text: "Dashboard"
+                    font_size: dp(28)
+                    bold: True
+                    color: get_color_from_hex('#ffffff')
+                    halign: 'left'
+                    valign: 'middle'
+                
+                Widget:
+                    size_hint_x: 1
+                
+                Label:
+                    id: update_time_label
+                    text: "Baru saja"
+                    font_size: dp(12)
+                    color: get_color_from_hex('#93c5fd')
+                    halign: 'right'
+                    valign: 'middle'
+
+        # Main Content with Scroll
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+            bar_width: dp(6)
+            bar_color: get_color_from_hex('#3b82f6')
+            bar_inactive_color: get_color_from_hex('#dbeafe')
+            
+            BoxLayout:
+                orientation: 'vertical'
+                padding: [dp(20), dp(20), dp(20), dp(20)]
+                spacing: dp(20)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                # Cards Grid - Responsive
+                GridLayout:
+                    id: cards_grid
+                    cols: 2 if Window.width > dp(700) else 1
+                    spacing: dp(15)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    padding: [dp(5), 0, dp(5), 0]
+                    
+                    # Card 1: Total Barang
+                    BoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(20), dp(20)]
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(140)
+                        
+                        canvas.before:
+                            Color:
+                                rgba: get_color_from_hex('#ffffff')
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#3b82f6')
+                                a: 0.08
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#3b82f6')
+                                a: 0.2
+                            Line:
+                                rounded_rectangle: [self.x, self.y, self.width, self.height, dp(12)]
+                                width: dp(1.5)
+                        
+                        # Header dengan icon
+                        BoxLayout:
+                            orientation: 'horizontal'
+                            size_hint_y: None
+                            height: dp(40)
+                            spacing: dp(15)
+                            
+                            # Icon Container
+                            BoxLayout:
+                                size_hint: None, None
+                                size: [dp(40), dp(40)]
+                                pos_hint: {'center_y': 0.5}
+                                canvas.before:
+                                    Color:
+                                        rgba: get_color_from_hex('#3b82f6')
+                                        a: 0.15
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [dp(8),]
+                                
+                                Image:
+                                    source: 'assets/box.png'
+                                    size_hint: None, None
+                                    size: [dp(28), dp(28)]
+                                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                                    color: get_color_from_hex('#3b82f6')
+                            
+                            # Title
+                            Label:
+                                text: "Total Barang"
+                                font_size: dp(16)
+                                color: get_color_from_hex('#374151')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                        
+                        # Separator
+                        BoxLayout:
+                            size_hint_y: None
+                            height: dp(1)
+                            canvas.before:
+                                Color:
+                                    rgba: get_color_from_hex('#3b82f6')
+                                    a: 0.3
+                                Rectangle:
+                                    pos: self.pos
+                                    size: self.size
+                        
+                        # Value Container
+                        BoxLayout:
+                            padding: [dp(5), 0]
+                            
+                            Label:
+                                id: total_barang
+                                text: "0"
+                                font_size: dp(28)
+                                bold: True
+                                color: get_color_from_hex('#3b82f6')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                    
+                    # Card 2: Total Stok
+                    BoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(20), dp(20)]
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(140)
+                        
+                        canvas.before:
+                            Color:
+                                rgba: get_color_from_hex('#ffffff')
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#10b981')
+                                a: 0.08
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#10b981')
+                                a: 0.2
+                            Line:
+                                rounded_rectangle: [self.x, self.y, self.width, self.height, dp(12)]
+                                width: dp(1.5)
+                        
+                        # Header dengan icon
+                        BoxLayout:
+                            orientation: 'horizontal'
+                            size_hint_y: None
+                            height: dp(40)
+                            spacing: dp(15)
+                            
+                            # Icon Container
+                            BoxLayout:
+                                size_hint: None, None
+                                size: [dp(40), dp(40)]
+                                pos_hint: {'center_y': 0.5}
+                                canvas.before:
+                                    Color:
+                                        rgba: get_color_from_hex('#10b981')
+                                        a: 0.15
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [dp(8),]
+                                
+                                Image:
+                                    source: 'assets/box.png'
+                                    size_hint: None, None
+                                    size: [dp(28), dp(28)]
+                                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                                    color: get_color_from_hex('#10b981')
+                            
+                            # Title
+                            Label:
+                                text: "Total Stok"
+                                font_size: dp(16)
+                                color: get_color_from_hex('#374151')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                        
+                        # Separator
+                        BoxLayout:
+                            size_hint_y: None
+                            height: dp(1)
+                            canvas.before:
+                                Color:
+                                    rgba: get_color_from_hex('#10b981')
+                                    a: 0.3
+                                Rectangle:
+                                    pos: self.pos
+                                    size: self.size
+                        
+                        # Value Container
+                        BoxLayout:
+                            padding: [dp(5), 0]
+                            
+                            Label:
+                                id: total_stok
+                                text: "0"
+                                font_size: dp(28)
+                                bold: True
+                                color: get_color_from_hex('#10b981')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                    
+                    # Card 3: Barang Masuk
+                    BoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(20), dp(20)]
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(140)
+                        
+                        canvas.before:
+                            Color:
+                                rgba: get_color_from_hex('#ffffff')
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#f59e0b')
+                                a: 0.08
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#f59e0b')
+                                a: 0.2
+                            Line:
+                                rounded_rectangle: [self.x, self.y, self.width, self.height, dp(12)]
+                                width: dp(1.5)
+                        
+                        # Header dengan icon
+                        BoxLayout:
+                            orientation: 'horizontal'
+                            size_hint_y: None
+                            height: dp(40)
+                            spacing: dp(15)
+                            
+                            # Icon Container
+                            BoxLayout:
+                                size_hint: None, None
+                                size: [dp(40), dp(40)]
+                                pos_hint: {'center_y': 0.5}
+                                canvas.before:
+                                    Color:
+                                        rgba: get_color_from_hex('#f59e0b')
+                                        a: 0.15
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [dp(8),]
+                                
+                                Image:
+                                    source: 'assets/up.png'
+                                    size_hint: None, None
+                                    size: [dp(28), dp(28)]
+                                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                                    color: get_color_from_hex('#f59e0b')
+                            
+                            # Title
+                            Label:
+                                text: "Barang Masuk"
+                                font_size: dp(16)
+                                color: get_color_from_hex('#374151')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                        
+                        # Separator
+                        BoxLayout:
+                            size_hint_y: None
+                            height: dp(1)
+                            canvas.before:
+                                Color:
+                                    rgba: get_color_from_hex('#f59e0b')
+                                    a: 0.3
+                                Rectangle:
+                                    pos: self.pos
+                                    size: self.size
+                        
+                        # Value Container
+                        BoxLayout:
+                            padding: [dp(5), 0]
+                            
+                            Label:
+                                id: barang_masuk
+                                text: "0"
+                                font_size: dp(28)
+                                bold: True
+                                color: get_color_from_hex('#f59e0b')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                    
+                    # Card 4: Barang Keluar
+                    BoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(20), dp(20)]
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(140)
+                        
+                        canvas.before:
+                            Color:
+                                rgba: get_color_from_hex('#ffffff')
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#ef4444')
+                                a: 0.08
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#ef4444')
+                                a: 0.2
+                            Line:
+                                rounded_rectangle: [self.x, self.y, self.width, self.height, dp(12)]
+                                width: dp(1.5)
+                        
+                        # Header dengan icon
+                        BoxLayout:
+                            orientation: 'horizontal'
+                            size_hint_y: None
+                            height: dp(40)
+                            spacing: dp(15)
+                            
+                            # Icon Container
+                            BoxLayout:
+                                size_hint: None, None
+                                size: [dp(40), dp(40)]
+                                pos_hint: {'center_y': 0.5}
+                                canvas.before:
+                                    Color:
+                                        rgba: get_color_from_hex('#ef4444')
+                                        a: 0.15
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [dp(8),]
+                                
+                                Image:
+                                    source: 'assets/down.png'
+                                    size_hint: None, None
+                                    size: [dp(28), dp(28)]
+                                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                                    color: get_color_from_hex('#ef4444')
+                            
+                            # Title
+                            Label:
+                                text: "Barang Keluar"
+                                font_size: dp(16)
+                                color: get_color_from_hex('#374151')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                        
+                        # Separator
+                        BoxLayout:
+                            size_hint_y: None
+                            height: dp(1)
+                            canvas.before:
+                                Color:
+                                    rgba: get_color_from_hex('#ef4444')
+                                    a: 0.3
+                                Rectangle:
+                                    pos: self.pos
+                                    size: self.size
+                        
+                        # Value Container
+                        BoxLayout:
+                            padding: [dp(5), 0]
+                            
+                            Label:
+                                id: barang_keluar
+                                text: "0"
+                                font_size: dp(28)
+                                bold: True
+                                color: get_color_from_hex('#ef4444')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                    
+                    # Card 5: Nilai Inventory
+                    BoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(20), dp(20)]
+                        spacing: dp(10)
+                        size_hint_y: None
+                        height: dp(140)
+                        size_hint_x: 2 if Window.width > dp(700) else 1
+                        
+                        canvas.before:
+                            Color:
+                                rgba: get_color_from_hex('#ffffff')
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#8b5cf6')
+                                a: 0.08
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(12),]
+                            Color:
+                                rgba: get_color_from_hex('#8b5cf6')
+                                a: 0.2
+                            Line:
+                                rounded_rectangle: [self.x, self.y, self.width, self.height, dp(12)]
+                                width: dp(1.5)
+                        
+                        # Header dengan icon
+                        BoxLayout:
+                            orientation: 'horizontal'
+                            size_hint_y: None
+                            height: dp(40)
+                            spacing: dp(15)
+                            
+                            # Icon Container
+                            BoxLayout:
+                                size_hint: None, None
+                                size: [dp(40), dp(40)]
+                                pos_hint: {'center_y': 0.5}
+                                canvas.before:
+                                    Color:
+                                        rgba: get_color_from_hex('#8b5cf6')
+                                        a: 0.15
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [dp(8),]
+                                
+                                Image:
+                                    source: 'assets/money.png'
+                                    size_hint: None, None
+                                    size: [dp(28), dp(28)]
+                                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                                    color: get_color_from_hex('#8b5cf6')
+                            
+                            # Title
+                            Label:
+                                text: "Nilai Inventory"
+                                font_size: dp(16)
+                                color: get_color_from_hex('#374151')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                        
+                        # Separator
+                        BoxLayout:
+                            size_hint_y: None
+                            height: dp(1)
+                            canvas.before:
+                                Color:
+                                    rgba: get_color_from_hex('#8b5cf6')
+                                    a: 0.3
+                                Rectangle:
+                                    pos: self.pos
+                                    size: self.size
+                        
+                        # Value Container
+                        BoxLayout:
+                            padding: [dp(5), 0]
+                            
+                            Label:
+                                id: total_nilai
+                                text: "Rp 0"
+                                font_size: dp(28)
+                                bold: True
+                                color: get_color_from_hex('#8b5cf6')
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.width, None
+                
+                # Auto-refresh info
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: dp(40)
+                    padding: [dp(10), 0]
+                    
+                    Label:
+                        text: "Auto-refresh setiap 5 detik"
+                        font_size: dp(12)
+                        color: get_color_from_hex('#6b7280')
+                        halign: 'left'
+                        valign: 'middle'
+                    
+                    Widget:
+                        size_hint_x: 1
+                    
+                    Label:
+                        text: "🔄"
+                        font_size: dp(14)
+                        color: get_color_from_hex('#3b82f6')
+                        halign: 'right'
+                        valign: 'middle'

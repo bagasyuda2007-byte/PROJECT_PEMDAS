@@ -1,0 +1,129 @@
+#:import dp kivy.metrics.dp
+
+<CardButton@Button>:
+    background_normal: ""
+    background_down: ""
+    background_color: 1,1,1,0
+    size_hint_y: None
+    height: dp(120)
+    bg_color: 1,1,1,1
+
+    canvas.before:
+        Color:
+            rgba: root.bg_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [18]
+
+<TransactionScreen>:
+    name: "transaction"
+
+    ScrollView:
+        do_scroll_x: False
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+            padding: dp(24)
+            spacing: dp(32)
+
+            # =====================
+            # CARD PILIH TRANSAKSI
+            # =====================
+            BoxLayout:
+                size_hint_y: None
+                height: dp(130)
+                spacing: dp(20)
+
+                CardButton:
+                    bg_color: (.2,.5,1,1) if root.active_form=="masuk" else (.9,.9,.9,1)
+                    on_release: root.show_barang_masuk()
+
+                    Label:
+                        text: "Barang Masuk"
+                        bold: True
+                        font_size: "18sp"
+                        color: (0,0,0,1)
+
+                    Label:
+                        text: "Tambah stok barang"
+                        font_size: "13sp"
+                        color: (.3,.3,.3,1)
+
+                CardButton:
+                    bg_color: (.2,.5,1,1) if root.active_form=="keluar" else (.9,.9,.9,1)
+                    on_release: root.show_barang_keluar()
+
+                    Label:
+                        text: "Barang Keluar"
+                        bold: True
+                        font_size: "18sp"
+                        color: (0,0,0,1)
+
+                    Label:
+                        text: "Kurangi stok barang"
+                        font_size: "13sp"
+                        color: (.3,.3,.3,1)
+
+            # =====================
+            # FORM TRANSAKSI (SATU POSISI)
+            # =====================
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: dp(24)
+                spacing: dp(16)
+
+                canvas.before:
+                    Color:
+                        rgba: (1,1,1,1)
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [16]
+
+                # ===== TITLE FORM =====
+                Label:
+                    text: "Form Barang Masuk" if root.active_form=="masuk" else "Form Barang Keluar"
+                    font_size: "20sp"
+                    bold: True
+                    color: (0,0,0,1)
+                    size_hint_y: None
+                    height: dp(32)
+
+                Label:
+                    text: "Tambah stok barang" if root.active_form=="masuk" else "Kurangi stok barang"
+                    font_size: "13sp"
+                    color: (.4,.4,.4,1)
+                    size_hint_y: None
+                    height: dp(20)
+
+                Spinner:
+                    id: spinner_barang
+                    text: "Pilih Barang"
+                    values: root.barang_list
+                    size_hint_y: None
+                    height: dp(44)
+
+                TextInput:
+                    id: input_jumlah
+                    hint_text: "Masukkan jumlah"
+                    input_filter: "int"
+                    size_hint_y: None
+                    height: dp(44)
+
+                TextInput:
+                    id: input_catatan
+                    hint_text: "Catatan (opsional)"
+                    size_hint_y: None
+                    height: dp(90)
+
+                Button:
+                    text: "Simpan Barang Masuk" if root.active_form=="masuk" else "Simpan Barang Keluar"
+                    size_hint_y: None
+                    height: dp(46)
+                    on_release:
+                        root.submit()

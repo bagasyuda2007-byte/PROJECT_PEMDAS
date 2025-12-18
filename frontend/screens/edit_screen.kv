@@ -1,0 +1,121 @@
+#:import rgb kivy.utils.get_color_from_hex
+
+<EditScreen>:
+    name: "edit"
+    
+    BoxLayout:
+        orientation: "vertical"
+        padding: 30
+        spacing: 20
+        
+        Label:
+            id: title_label
+            text: "EDIT BARANG"
+            font_size: 24
+            bold: True
+            color: rgb('#2c3e50')
+            size_hint_y: None
+            height: 50
+        
+        ScrollView:
+            GridLayout:
+                cols: 2
+                spacing: 15
+                padding: 20
+                size_hint_y: None
+                height: self.minimum_height
+                
+                Label:
+                    text: "Nama Barang:"
+                    font_size: 16
+                    bold: True
+                    color: rgb('#2c3e50')
+                    size_hint_y: None
+                    height: 30
+                
+                TextInput:
+                    id: input_nama
+                    hint_text: "Nama barang"
+                    font_size: 16
+                    size_hint_y: None
+                    height: 40
+                    background_color: rgb('#ecf0f1')
+                    foreground_color: rgb('#2c3e50')
+                    padding: [10, 10]
+                    
+                Label:
+                    text: "Kategori:"
+                    font_size: 16
+                    bold: True
+                    color: rgb('#2c3e50')
+                    size_hint_y: None
+                    height: 30
+                
+                TextInput:
+                    id: input_kategori
+                    hint_text: "Kategori"
+                    font_size: 16
+                    size_hint_y: None
+                    height: 40
+                    background_color: rgb('#ecf0f1')
+                    foreground_color: rgb('#2c3e50')
+                    padding: [10, 10]
+                    
+                Label:
+                    text: "Stok:"
+                    font_size: 16
+                    bold: True
+                    color: rgb('#2c3e50')
+                    size_hint_y: None
+                    height: 30
+                
+                TextInput:
+                    id: input_stok
+                    hint_text: "Jumlah stok"
+                    input_filter: "int"
+                    font_size: 16
+                    size_hint_y: None
+                    height: 40
+                    background_color: rgb('#ecf0f1')
+                    foreground_color: rgb('#2c3e50')
+                    padding: [10, 10]
+                    
+                Label:
+                    text: "Harga:"
+                    font_size: 16
+                    bold: True
+                    color: rgb('#2c3e50')
+                    size_hint_y: None
+                    height: 30
+                
+                TextInput:
+                    id: input_harga
+                    hint_text: "Harga (Rp)"
+                    input_filter: "float"
+                    font_size: 16
+                    size_hint_y: None
+                    height: 40
+                    background_color: rgb('#ecf0f1')
+                    foreground_color: rgb('#2c3e50')
+                    padding: [10, 10]
+        
+        BoxLayout:
+            size_hint_y: None
+            height: 60
+            spacing: 20
+            
+            Button:
+                text: "UPDATE"
+                background_color: rgb('#3498db')
+                color: rgb('#ffffff')
+                bold: True
+                font_size: 16
+                on_release: root.update_barang()
+            
+            Button:
+                text: "KEMBALI"
+                background_color: rgb('#95a5a6')
+                color: rgb('#ffffff')
+                bold: True
+                font_size: 16
+                on_release: root.go_to_inventory() 
