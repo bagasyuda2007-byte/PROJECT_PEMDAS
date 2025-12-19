@@ -29,9 +29,6 @@ class TransactionScreen(Screen):
             self.barang_list.append(b[1])
             self.barang_map[b[1]] = b[0]
 
-    # =======================
-    # SWITCH FORM
-    # =======================
     def show_barang_masuk(self):
         self.active_form = "masuk"
         self.reset_form()
@@ -40,9 +37,6 @@ class TransactionScreen(Screen):
         self.active_form = "keluar"
         self.reset_form()
 
-    # =======================
-    # SUBMIT
-    # =======================
     def submit(self):
         app = App.get_running_app()
         user_id = app.current_user_id
@@ -81,9 +75,6 @@ class TransactionScreen(Screen):
         else:
             print("❌ Transaksi gagal")
 
-    # =======================
-    # RESET FORM
-    # =======================
     def reset_form(self):
         self.ids.spinner_barang.text = "Pilih Barang"
         self.ids.input_jumlah.text = ""

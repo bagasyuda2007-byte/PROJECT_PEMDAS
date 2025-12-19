@@ -2,7 +2,6 @@ from kivy.uix.screenmanager import Screen
 from kivy.app import App
 from backend.user_service import login_user, register_user
 
-
 class AuthScreen(Screen):
     mode = "login"
 

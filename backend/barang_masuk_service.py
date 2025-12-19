@@ -17,7 +17,7 @@ def tambah_barang_masuk(user_id, id_barang, jumlah, catatan):
         conn.close()
         return False
 
-    stok_baru = barang[4] + jumlah  # indeks stok sesuai struktur tuple
+    stok_baru = barang[4] + jumlah  
 
     cursor.execute("""
         UPDATE barang SET stok = ?

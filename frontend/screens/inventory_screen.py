@@ -152,7 +152,6 @@ class InventoryScreen(Screen):
         warning_label.bind(size=warning_label.setter('text_size'))
         content.add_widget(warning_label)
 
-        # Ambil nama barang
         try:
             from backend.barang_service import get_barang_by_id
             barang = get_barang_by_id(user_id, barang_id)
@@ -211,7 +210,6 @@ class InventoryScreen(Screen):
 
             app = App.get_running_app()
 
-            # ✅ VALIDASI LOGIN
             if not hasattr(app, "current_user_id"):
                 print("❌ User belum login")
                 return
@@ -224,7 +222,6 @@ class InventoryScreen(Screen):
                 print("⚠ Tidak ada data barang")
                 return
 
-            # ✅ HEADER TABEL
             data = [
                 ["Nama Barang", "Kategori", "Stok", "Harga"]
             ]

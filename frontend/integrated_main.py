@@ -94,7 +94,7 @@ class BarangAppWithSidebar(App):
         app = App.get_running_app()
 
         if not hasattr(app, "current_user_id"):
-            print("❌ User belum login")
+            print("User belum login")
             return
 
         user_id = app.current_user_id

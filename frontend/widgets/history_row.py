@@ -3,6 +3,7 @@ from kivy.properties import StringProperty, NumericProperty
 from kivy.utils import get_color_from_hex
 from kivy.graphics import Color, Rectangle, Line
 from kivy.metrics import dp
+from kivy.properties import StringProperty
 
 class HistoryRow(GridLayout):
     id_transaksi = NumericProperty(0)
@@ -10,12 +11,13 @@ class HistoryRow(GridLayout):
     nama = StringProperty("")
     jenis = StringProperty("")
     jumlah = NumericProperty(0)
+    harga = StringProperty("-")
     catatan = StringProperty("")
     index = NumericProperty(0) 
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.cols = 6   # Tanggal, Nama, Jenis, Jumlah, Catatan, Aksi
+        self.cols = 7
         self.size_hint_y = None
         self.height = dp(45)
         self.spacing = dp(1)

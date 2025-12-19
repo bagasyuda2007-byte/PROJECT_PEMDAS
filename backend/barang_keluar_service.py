@@ -35,12 +35,20 @@ def get_all_barang_keluar(user_id):
     cursor = conn.cursor()
 
     cursor.execute("""
-        SELECT bk.id, b.nama, bk.jumlah, bk.catatan, bk.tanggal
+        SELECT 
+            bk.id,
+            b.nama,
+            bk.jumlah,
+            b.harga,
+            (bk.jumlah * b.harga) AS total_harga,
+            bk.catatan,
+            bk.tanggal
         FROM barang_keluar bk
         JOIN barang b ON bk.id_barang = b.id
         WHERE bk.user_id = ?
         ORDER BY bk.id DESC
     """, (user_id,))
+
     result = cursor.fetchall()
     conn.close()
     return result

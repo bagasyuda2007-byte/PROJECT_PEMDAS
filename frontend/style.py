@@ -11,14 +11,12 @@ class Colors:
     GRAY = get_color_from_hex('#95a5a6')
     WHITE = get_color_from_hex('#ffffff')
 
-
 class FontSizes:
     TITLE = 24
     SUBTITLE = 20
     HEADER = 16
     BODY = 14
     SMALL = 12
-
 
 class Spacing:
     SMALL = 5
