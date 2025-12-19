@@ -2,10 +2,8 @@ import sys
 import os
 from kivy.config import Config
 
-Config.set('graphics', 'width', '1200')
-Config.set('graphics', 'height', '800')
-Config.set('graphics', 'minimum_width', '1000')
-Config.set('graphics', 'minimum_height', '700')
+Config.set('graphics', 'fullscreen', 'auto')
+Config.set('graphics', 'resizable', False)
 
 current_dir = os.path.dirname(os.path.abspath(__file__))   
 project_root = os.path.dirname(current_dir)                
